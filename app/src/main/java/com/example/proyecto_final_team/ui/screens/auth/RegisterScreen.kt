@@ -143,7 +143,7 @@ fun RegisterScreen(navController: NavController, homeViewModel: HomeViewModel) {
                 onClick = {
                     if (email.isNotEmpty() && password.isNotEmpty() && confirmPassword.isNotEmpty()) {
                         if (password == confirmPassword) {
-                            homeViewModel.addUser(User(email, password))
+                            homeViewModel.addUser(User(email, com.example.proyecto_final_team.util.PasswordHasher.hash(password)))
                             navController.navigate(Screen.Login.route)
                         } else {
                             errorMessage = "Las contraseñas no coinciden"

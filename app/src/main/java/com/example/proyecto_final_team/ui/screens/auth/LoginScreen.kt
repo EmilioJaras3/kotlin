@@ -158,7 +158,7 @@ fun LoginScreen(navController: NavController, homeViewModel: HomeViewModel) {
                     if (!emailError && !passwordError) {
                         scope.launch {
                             val user = homeViewModel.getUser(email)
-                            if (user != null && user.password == password) {
+                            if (user != null && com.example.proyecto_final_team.util.PasswordHasher.verify(password, user.password)) {
                                 navController.navigate(Screen.Home.route)
                             } else {
                                 loginError = "Credenciales inválidas"
